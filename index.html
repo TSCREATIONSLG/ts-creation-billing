@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131f">
+  <title>TS CREATION Billing</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="ChatGPT Image Apr 23, 2026, 08_37_45 PM.png" alt="TS CREATION logo">
+        </div>
+        <div>
+          <p class="eyebrow">Billing App</p>
+          <h1>TS CREATION</h1>
+          <p class="hero-copy">South Shantinagar, Siliguri - 734004 | Ph. +91 7001306324</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button id="newBillBtn" class="primary-btn" type="button">New Bill</button>
+        <button id="premiumPdfBtn" class="ghost-btn" type="button">Premium PDF</button>
+        <button id="downloadJsonBtn" class="ghost-btn" type="button">Backup JSON</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel panel-main">
+        <div class="panel-head">
+          <h2>Invoice Desk</h2>
+          <p>Bill create, save draft, edit old bill, and print premium invoice.</p>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Shop Name</span>
+            <input id="shopName" type="text" value="TS CREATION">
+          </label>
+          <label class="field">
+            <span>Phone</span>
+            <input id="shopPhone" type="text" value="+91 7001306324">
+          </label>
+          <label class="field field-wide">
+            <span>Address</span>
+            <input id="shopAddress" type="text" value="South Shantinagar, Siliguri - 734004">
+          </label>
+          <label class="field">
+            <span>Invoice No</span>
+            <input id="invoiceNo" type="text">
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input id="invoiceDate" type="datetime-local">
+          </label>
+          <label class="field">
+            <span>Customer Name</span>
+            <input id="customerName" type="text" placeholder="Walk-in Customer">
+          </label>
+          <label class="field">
+            <span>Customer Phone</span>
+            <input id="customerPhone" type="text" placeholder="+91">
+          </label>
+        </div>
+
+        <div class="section-band">
+          <div class="section-band-head">
+            <h3>Add Item</h3>
+            <button id="addItemBtn" class="primary-btn" type="button">Add Item</button>
+          </div>
+          <div class="item-grid">
+            <label class="field field-item-name">
+              <span>Item Name</span>
+              <input id="itemName" type="text" placeholder="Product name">
+            </label>
+            <label class="field">
+              <span>Qty</span>
+              <input id="itemQty" type="number" min="0" step="0.01" value="1">
+            </label>
+            <label class="field">
+              <span>Price</span>
+              <input id="itemPrice" type="number" min="0" step="0.01" value="0">
+            </label>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state">No items added yet.</div>
+        </div>
+      </section>
+
+      <aside class="panel panel-side">
+        <div class="panel-head">
+          <h2>Summary</h2>
+          <p>No tax mode. Bill history theke old bill load kore edit korte parben.</p>
+        </div>
+
+        <div class="summary-grid summary-grid-two">
+          <label class="field compact">
+            <span>Discount</span>
+            <input id="discount" type="number" min="0" step="0.01" value="0">
+          </label>
+          <label class="field compact">
+            <span>Paid</span>
+            <input id="paid" type="number" min="0" step="0.01" value="0">
+          </label>
+        </div>
+
+        <div class="summary-grid summary-grid-two summary-grid-stack">
+          <label class="field compact">
+            <span>Payment Method</span>
+            <input id="paymentMethod" type="text" value="Cash / UPI / Bank Transfer">
+          </label>
+          <label class="field field-wide">
+            <span>Note</span>
+            <input id="invoiceNote" type="text" placeholder="Thanks for your business">
+          </label>
+        </div>
+
+        <div class="totals-card">
+          <div><span>Subtotal</span><strong id="subtotalValue">Rs 0.00</strong></div>
+          <div><span>Discount</span><strong id="discountValue">Rs 0.00</strong></div>
+          <div><span>Grand Total</span><strong id="grandTotalValue">Rs 0.00</strong></div>
+          <div><span>Due</span><strong id="dueValue">Rs 0.00</strong></div>
+        </div>
+
+        <div class="status-strip" id="appStatus">Draft mode active.</div>
+
+        <div class="side-actions">
+          <button id="saveDraftBtn" class="ghost-btn" type="button">Save Draft</button>
+          <button id="saveSaleBtn" class="primary-btn" type="button">Save Bill</button>
+          <button id="downloadHtmlBtn" class="ghost-btn" type="button">Download Invoice HTML</button>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-head">
+            <h3>Live Preview</h3>
+            <button id="copyPreviewBtn" class="icon-btn" type="button" aria-label="Copy preview">Copy</button>
+          </div>
+          <pre id="previewText" class="preview-text"></pre>
+        </div>
+
+        <section class="subsection side-subsection">
+          <div class="subsection-head">
+            <h3>Bill History</h3>
+          </div>
+          <label class="field">
+            <span>Search Bill</span>
+            <input id="historySearch" type="text" placeholder="Invoice no, customer name, phone">
+          </label>
+          <div id="salesHistory" class="history-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

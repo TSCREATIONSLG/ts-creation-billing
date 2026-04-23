@@ -1,0 +1,16 @@
+{
+  "name": "TS CREATION Billing",
+  "short_name": "TS Billing",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#edf1f5",
+  "theme_color": "#09131f",
+  "description": "Responsive billing app for TS CREATION.",
+  "icons": [
+    {
+      "src": "ChatGPT Image Apr 23, 2026, 08_37_45 PM.png",
+      "sizes": "1279x1278",
+      "type": "image/png"
+    }
+  ]
+}
